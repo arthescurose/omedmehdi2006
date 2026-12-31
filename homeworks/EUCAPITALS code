@@ -1,1 +1,161 @@
+import java.io.File;
+import java.util.Scanner;
+
+public class Trajectory {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        Coordinate[] stored_cities = new Coordinate[n];
+
+        double lat;
+        double lon;
+
+        Coordinate[] trajectory = new Coordinate[n];
+
+        boolean[] visited = new boolean[n];
+
+
+
+        //FOR STORING THE LOCATIONS OF ALL cities
+        for (int i = 0; i < n; i++){
+            lat = sc.nextDouble();
+            lon = sc.nextDouble();
+
+            Coordinate city = new Coordinate(lat, lon);
+
+            stored_cities[i] = city;
+            if (i == 0) trajectory[i] = city;
+            visited[i] = false;
+
+        }
+
+
+        int closest_pos;
+
+
+        Coordinate target_city;
+
+        Coordinate closest_city; 
+
+        int city_count = 0;
+
+        System.out.println();
+
+
+        for (int anchor = 0; anchor < n ; anchor++) {
+
+
+            Coordinate anchor_city = stored_cities[anchor]; // Anchor city; The one that all the cities below will be compared with
+
+
+            System.out.println("source city: ");                                                    // DEBUG STUFF IGNORE
+            System.out.print(anchor_city.getLatitude() + " " + anchor_city.getLongitude());         //
+            System.out.println();                                                                   //
+
+
+//First city that the program will compare (with the original city) ; The BASE CASE
+
+            
+
+            System.out.println("base closest_city: ");
+
+
+
+
+            //System.out.print(anchor_city.distanceTo(closest_city));
+            //System.out.print(" ");
+            //System.out.print(closest_city.getLatitude() + " " + closest_city.getLongitude());
+            
+
+            System.out.println();
+            
+            closest_city = null;
+            closest_pos = -1;
+
+            if(!visited[anchor]) { //Code will only run as long as it has not been visited
+
+            
+
+            for (int target = 0; target < n; target++) {
+
+
+
+
+                target_city = stored_cities[target];
+
+                if (target == 0) closest_city = target_city;
+
+
+                if(!(visited[target]) && target != anchor) {  //Checks if there is an empty slot for
+            
+
+
+
+                    System.out.println("target closest_city: ");
+                    System.out.print(anchor_city.distanceTo(target_city));
+                    System.out.print(" " + target_city.getLatitude() + " " + target_city.getLongitude());
+                    System.out.println();
+
+                    if(anchor_city.distanceTo(target_city) < anchor_city.distanceTo(closest_city)) {
+
+
+                    closest_city = target_city;
+                    closest_pos = target;
+
+
+                    System.out.println("target was changed!, current closest_city: ");
+                    System.out.print(anchor_city.distanceTo(closest_city));
+                    System.out.print(" ");
+                    System.out.print(closest_city.getLatitude() + " " + closest_city.getLongitude());
+                    System.out.println();
+                    }
+                }
+
+                            }
+            city_count++;
+        }
+
+            
+            System.out.println(city_count);
+        
+            trajectory[city_count] = closest_city;
+            visited[closest_pos] = true;
+            
+
+            System.out.println("trajectory closest_city: ");
+            System.out.print(anchor_city.distanceTo(closest_city));
+            System.out.print(" " + closest_city.getLatitude() + " " + closest_city.getLongitude());
+            System.out.println();
+
+
+
+
+        }    
+    
+        
+
+
+        System.out.println();
+
+        //TEST: DISPLAY ALL CITIES IN THE TERMINAL
+        for (int i = 0; i < n-1; i++){
+            System.out.print(trajectory[i].distanceTo(trajectory[i+1]));
+            System.out.print(" ");
+        }
+
+
+
+
+        // Read the file with coordinates of EU cities
+
+        // Store them in an array with coordinates
+
+        // Your code here!
+    }
+
+}
 
